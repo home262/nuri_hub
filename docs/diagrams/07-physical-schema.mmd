@@ -1,0 +1,14 @@
+erDiagram
+    foods {
+        INTEGER id PK "JPA-generated primary key"
+        VARCHAR_255 name "NOT NULL"
+        VARCHAR_80 category "NOT NULL DEFAULT Other"
+        VARCHAR_500 description "NULL"
+        NUMERIC_38_2 calories_per100g "NULL"
+        NUMERIC_38_2 protein_per100g "NULL"
+        NUMERIC_38_2 carbs_per100g "NULL"
+        NUMERIC_38_2 fat_per100g "NULL"
+        NUMERIC_38_2 fiber_per100g "NULL"
+        NUMERIC_38_2 sugar_per100g "NULL"
+        VARCHAR_255 origin_country "NULL"
+    }

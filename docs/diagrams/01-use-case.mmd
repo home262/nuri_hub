@@ -1,0 +1,39 @@
+flowchart LR
+    student([Student])
+
+    subgraph app["NuriHub application"]
+        welcome([View welcome page])
+        demo([Create local demo profile or sign in])
+        browse([Browse and search loaded food catalog])
+        details([View food details])
+        log([Log or remove meal portions])
+        overview([Review daily totals and meal suggestions])
+        budget([Set budget and compare curated meals])
+        profile([Edit profile and food preferences])
+        theme([Change theme and navigation])
+    end
+
+    subgraph local["Local persistence"]
+        api([Food REST API])
+        sqlite[(SQLite foods database)]
+        storage[(Browser localStorage)]
+    end
+
+    student --> welcome
+    student --> demo
+    student --> browse
+    student --> details
+    student --> log
+    student --> overview
+    student --> budget
+    student --> profile
+    student --> theme
+
+    browse --> api
+    api --> sqlite
+    log --> storage
+    overview --> storage
+    profile --> storage
+    budget --> storage
+    demo --> storage
+    theme --> storage

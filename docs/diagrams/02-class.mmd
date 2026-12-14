@@ -1,0 +1,88 @@
+classDiagram
+    class FoodController {
+        +createFood(request) ResponseEntity
+        +getAllFoods(search) List~Food~
+        +getFoodById(id) Food
+        +updateFood(id, request) Food
+        +deleteFood(id) ResponseEntity
+    }
+
+    class CreateFoodRequest {
+        +name: String
+        +category: String
+        +description: String
+        +originCountry: String
+        +caloriesPer100g: BigDecimal
+        +proteinPer100g: BigDecimal
+        +carbsPer100g: BigDecimal
+        +fatPer100g: BigDecimal
+        +fiberPer100g: BigDecimal
+        +sugarPer100g: BigDecimal
+    }
+
+    class FoodService {
+        +getAllFoods() List~Food~
+        +searchFoods(search) List~Food~
+        +getById(id) Food
+        +createFood(food) Food
+        +updateFood(id, values) Food
+        +deleteFood(id) void
+    }
+
+    class FoodRepository {
+        <<interface>>
+        +findAll() List~Food~
+        +findByNameContainingIgnoreCase(name) List~Food~
+        +findById(id) Optional~Food~
+        +save(food) Food
+        +deleteById(id) void
+    }
+
+    class JpaRepository {
+        <<interface>>
+    }
+
+    class Food {
+        -id: Long
+        -name: String
+        -category: String
+        -description: String
+        -originCountry: String
+        -caloriesPer100g: BigDecimal
+        -proteinPer100g: BigDecimal
+        -carbsPer100g: BigDecimal
+        -fatPer100g: BigDecimal
+        -fiberPer100g: BigDecimal
+        -sugarPer100g: BigDecimal
+        +update(values) void
+    }
+
+    class DataInitializer {
+        +seedFoods(foods) CommandLineRunner
+    }
+
+    class ApiExceptionHandler {
+        +missing(exception, request) ResponseEntity
+        +invalid(exception, request) ResponseEntity
+    }
+
+    class FoodNotFoundException {
+        +FoodNotFoundException(id)
+    }
+
+    class MethodArgumentNotValidException {
+        <<exception>>
+    }
+
+    FoodController ..> CreateFoodRequest : validates request
+    FoodController --> FoodService : delegates
+    FoodController ..> Food : maps request to entity
+    FoodService --> FoodRepository : reads and writes
+    FoodService ..> Food : business data
+    FoodService ..> FoodNotFoundException : missing ID
+    FoodRepository --> Food : persists
+    DataInitializer --> FoodRepository : seeds catalog
+    DataInitializer ..> Food : creates missing foods
+    ApiExceptionHandler ..> FoodNotFoundException : maps to 404
+    ApiExceptionHandler ..> MethodArgumentNotValidException : maps to 400
+    FoodRepository --|> JpaRepository

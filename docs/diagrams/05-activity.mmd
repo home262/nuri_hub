@@ -1,0 +1,22 @@
+flowchart TD
+    open([Open Overview])
+    readLocal[Read browser profile and meal journal]
+    fetch[Request food catalog from local API]
+    loaded{Catalog response valid?}
+    error[Show catalog error state]
+    derive[Calculate recipe nutrition and recommendation groups]
+    show[Display daily totals and meal ideas]
+    choose[Select a food to log]
+    input[Enter grams, meal, and date]
+    valid{Portion is 1-2,000 g?}
+    correct[Show validation notice and correct input]
+    calculate[Calculate nutrients from per-100 g values]
+    save[Append meal entry to browser localStorage]
+    refresh[Recompute and display selected-date totals]
+    finish([Finish])
+
+    open --> readLocal --> fetch --> loaded
+    loaded -- No --> error --> finish
+    loaded -- Yes --> derive --> show --> choose --> input --> valid
+    valid -- No --> correct --> input
+    valid -- Yes --> calculate --> save --> refresh --> finish

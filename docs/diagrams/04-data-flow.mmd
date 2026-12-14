@@ -1,0 +1,37 @@
+flowchart LR
+    student([Student])
+
+    subgraph browser["Browser"]
+        ui[React interface]
+        calc[Filter catalog and calculate portions, totals, and recipe groups]
+        recipes[Curated recipe definitions]
+        local[(localStorage: profile, meal entries, demo state, theme, budget)]
+        assets[Bundled food photos and local illustrations]
+    end
+
+    subgraph backend["Local Spring Boot process"]
+        endpoint[Food REST endpoints]
+        controller[FoodController]
+        validation[Request validation]
+        service[FoodService]
+        repository[FoodRepository and JPA]
+    end
+
+    apiClient[Local HTTP API client]
+    database[(data/nurihub.db: foods)]
+    student -->|Search, browse, log, configure| ui
+    ui <-->|Read and save browser-only settings and journal| local
+    ui -->|GET /api/foods at startup| endpoint
+    apiClient -->|GET, POST, PUT, DELETE foods| endpoint
+    endpoint --> controller
+    controller --> validation
+    validation --> service
+    service --> repository
+    repository <-->|Food records| database
+    repository --> service
+    service --> controller
+    controller -->|JSON catalog or API result| ui
+    ui -->|Catalog, search text, and recipe ingredients| calc
+    recipes -->|Curated portions and rules| calc
+    calc -->|Nutrition totals and recommendation groups| ui
+    assets -->|Local static image files| ui

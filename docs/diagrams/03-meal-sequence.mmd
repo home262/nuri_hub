@@ -1,0 +1,37 @@
+sequenceDiagram
+    actor Student
+    participant UI as React application
+    participant Local as Browser localStorage
+    participant API as Spring Boot API
+    participant Controller as FoodController
+    participant Service as FoodService
+    participant Repo as FoodRepository
+    database SQLite
+
+    Student->>UI: Open Overview
+    UI->>Local: Read profile, journal, theme, and budget
+    UI->>API: GET /api/foods
+    API->>Controller: Route catalog request
+    Controller->>Service: searchFoods(null)
+    Service->>Repo: findAll()
+    Repo->>SQLite: SELECT foods
+    SQLite-->>Repo: Food rows
+    Repo-->>Service: List of Food
+    Service-->>Controller: Catalog
+    Controller-->>UI: 200 JSON food list
+    UI->>UI: Calculate recipe nutrition and recommendation groups locally
+    UI-->>Student: Show daily totals and matching meal ideas
+
+    Student->>UI: Choose food, grams, meal, and date
+    UI->>UI: Validate portion is within 1-2,000 g
+    alt Invalid portion
+        UI-->>Student: Show validation notice
+    else Valid portion
+        UI->>UI: Calculate portion nutrition from per-100 g values
+        UI->>Local: Save updated nuri-meals journal
+        Local-->>UI: Write completed
+        UI->>UI: Recompute totals for selected date
+        UI-->>Student: Show updated meal log and totals
+    end
+
+    Note over UI,Local: Meal entries and recommendations are browser-side; logging does not write to the API or SQLite.
