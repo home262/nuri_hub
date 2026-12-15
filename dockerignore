@@ -1,0 +1,9 @@
+target/
+data/
+*.db
+frontend/node_modules/
+frontend/dist/
+src/main/resources/static/
+.git/
+.idea/
+.env
